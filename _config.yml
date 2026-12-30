@@ -4,11 +4,23 @@ title: "The Phantom CISO"
 description: "Time to step out of the shadow"
 logo: 'assets/icons/logo.png'
 favicon: 'assets/icons/favicon.ico'
-url: https://www.phantomciso.com/
+url: https://www.phantomciso.com
 baseurl: 
 # disqus: 'demowebsite'
 include: ["_pages"]
 permalink: /:title/
+
+# SEO and social sharing
+lang: en_US
+social:
+  name: The Phantom CISO
+  links:
+    - https://www.linkedin.com/company/phantomciso
+    - https://github.com/phantomciso
+    - https://infosec.exchange/@phantomciso
+defaults:
+  - scope: { path: "", type: posts }
+    values: { seo_description_max_words: 28 }
 
 # Authors
 authors:
@@ -71,4 +83,4 @@ kramdown:
 # Lazy Images ("enabled" or "disabled")
 lazyimages: "enabled"
 
-exclude: [changelog.md, LICENSE.txt, README.md, Gemfile, Gemfile.lock]
+exclude: [changelog.md, LICENSE.txt, README.md, Gemfile, Gemfile.lock, Gemfile2.lock, docker-compose.yml, site]

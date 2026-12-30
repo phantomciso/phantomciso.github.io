@@ -1,0 +1,10 @@
+# Read by jekyll-seo-tag for bylines. Page templates use `authors` in _config.yml.
+mishaal:
+  name: Mishaal Khan
+  url: https://www.mishaalkhan.com
+hisham:
+  name: Hisham Zahid
+  url: https://www.linkedin.com/in/hishamcissp/
+matt:
+  name: Matt Cox
+  url: https://www.linkedin.com/in/matt-cox-4013731/

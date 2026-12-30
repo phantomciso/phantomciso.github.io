@@ -1,6 +1,7 @@
 ---
 layout: page
-title: The Phantom CISO
+title: About The Phantom CISO
+description: "What The Phantom CISO book and blog cover, who they are for, where to buy the book, and how to contact the authors."
 permalink: /about
 comments: false
 ---

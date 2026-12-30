@@ -1,0 +1,36 @@
+{%- comment -%}
+  Wraps jekyll-seo-tag to fix the share image.
+  1. A 1200x630 card at assets/share/<post slug>.jpg is used when it exists.
+  2. Otherwise a post falls back to its own `image`, as an absolute URL.
+  3. Everything else uses assets/share/default.jpg.
+{%- endcomment -%}
+{%- capture tags -%}{% seo %}{%- endcapture -%}
+{%- assign card = "/assets/share/default.jpg" -%}
+{%- assign alt = "The Phantom CISO: time to step out of the shadow" -%}
+{%- assign sized = true -%}
+{%- if page.layout == "post" -%}
+  {%- assign alt = page.title -%}
+  {%- if page.image -%}{%- assign card = page.image | prepend: "/" | replace: "//", "/" -%}{%- assign sized = false -%}{%- endif -%}
+  {%- assign wanted = page.url | remove: "/" | prepend: "/assets/share/" | append: ".jpg" -%}
+  {%- for file in site.static_files -%}
+    {%- if file.path == wanted -%}{%- assign card = wanted -%}{%- assign sized = true -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign card_url = card | prepend: site.baseurl | prepend: site.url -%}
+{%- if page.image -%}
+  {%- assign wrong = page.image | prepend: page.url | prepend: site.baseurl | prepend: site.url -%}
+  {%- assign tags = tags | replace: wrong, card_url -%}
+{%- endif -%}
+{%- assign tags = tags | replace: '"twitter:card" content="summary"', '"twitter:card" content="summary_large_image"' -%}
+{{ tags }}
+{% unless page.image %}<meta property="og:image" content="{{ card_url }}">
+<meta name="twitter:image" content="{{ card_url }}">
+{% endunless %}{% if sized %}<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+{% endif %}<meta property="og:image:alt" content="{{ alt | escape }}">
+<meta name="twitter:image:alt" content="{{ alt | escape }}">
+<meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
+{% if page.url == "/" %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"The Phantom CISO","alternateName":"Time to step out of the shadow","url":"{{ site.url }}/","image":"{{ site.url }}/assets/images/book-single.png","description":{{ page.description | jsonify }},"inLanguage":"en","author":[{"@type":"Person","name":"Mishaal Khan","url":"https://www.mishaalkhan.com"},{"@type":"Person","name":"Hisham Zahid","url":"https://www.linkedin.com/in/hishamcissp/"}],"sameAs":["https://www.barnesandnoble.com/w/the-phantom-ciso-mishaal-khan/1143401050"]}
+</script>{% endif %}

@@ -30,12 +30,12 @@ A successful CISO is a strategic thinker with deep technical expertise and stron
 
 > To find out more, reach Chapter 10 and 11 of the book which talks about Soft Skills and Technical Skills in details.
 <div class="text-center">
-<a target="_blank" href="https://amzn.to/3ABlQkY">
+<a target="_blank" rel="noopener" href="https://amzn.to/3ABlQkY">
 <button type="button" class="btn btn-outline-primary" data-mdb-ripple-color="dark">
     Buy it on Amazon
 </button>
 </a>
-<a target="_blank" href="https://www.barnesandnoble.com/w/the-phantom-ciso-mishaal-khan/1143401050">
+<a target="_blank" rel="noopener" href="https://www.barnesandnoble.com/w/the-phantom-ciso-mishaal-khan/1143401050">
 <button type="button" class="btn btn-outline-primary" data-mdb-ripple-color="dark">
     Buy it on Barnes & Noble
 </button>

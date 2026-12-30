@@ -25,10 +25,10 @@ This book includes chapters that discuss: roles, responsibilities, various paths
 We hope you will benefit from this great source of knowledge and share it with others to benefit the broader cybersecurity community.
 
 <div class="text-center">
-<a target="_blank" href="https://amzn.to/3ABlQkY" class="btn btn-outline-primary">
+<a target="_blank" rel="noopener" href="https://amzn.to/3ABlQkY" class="btn btn-outline-primary">
     Buy it on Amazon
 </a>
-<a target="_blank" href="https://www.barnesandnoble.com/w/the-phantom-ciso-mishaal-khan/1143401050" class="btn btn-outline-primary">
+<a target="_blank" rel="noopener" href="https://www.barnesandnoble.com/w/the-phantom-ciso-mishaal-khan/1143401050" class="btn btn-outline-primary">
     Buy it on Barnes & Noble
 </a>
 <p></p>
