@@ -1,4 +1,4 @@
-<dialog class="search" id="search" aria-labelledby="search-label" data-lunr="{{ site.baseurl }}/assets/js/lunr.js" data-index="{{ site.baseurl }}/assets/js/lunrsearchengine.js">
+<dialog class="search" id="search" aria-labelledby="search-label" data-lunr="{{ site.baseurl }}/assets/js/lunr.js?v={{ site.time | date: '%s' }}" data-index="{{ site.baseurl }}/assets/js/lunrsearchengine.js?v={{ site.time | date: '%s' }}">
   <form method="dialog">
     <label id="search-label" for="search-input">Search the blog</label>
     <button type="submit" value="close">Close</button>
