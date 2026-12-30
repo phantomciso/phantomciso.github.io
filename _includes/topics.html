@@ -1,0 +1,5 @@
+<ul class="topics">
+{% for category in site.categories %}
+  <li><a href="{{ site.baseurl }}/categories#{{ category[0] | replace: ' ', '-' }}">{% assign topic = category[0] %}{% include topic-name.html name=topic %}</a> <span>{{ category[1].size }}</span></li>
+{% endfor %}
+</ul>

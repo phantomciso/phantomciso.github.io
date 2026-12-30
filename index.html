@@ -2,60 +2,34 @@
 layout: default
 title: The Phantom CISO
 ---
-
-{% if page.url == "/" %}
-
-<!-- Featured
-================================================== -->
-<section class="featured-posts">
-    <div class="section-title">
-        <h2><span><i class="far fa-star"></i> Featured</span></h2>
+{% if paginator.page == 1 %}
+<section class="hero">
+  <div class="wrap">
+    {% include mask.html %}
+    <div class="hero-text">
+      <h1><span class="sr-only">{{ site.name }}</span>{% include wordmark.html %}</h1>
+      <p class="tagline">{{ site.description }}</p>
+      <p class="byline">Mishaal Khan | Hisham Zahid</p>
+      {% include buy.html %}
     </div>
-    <div class="row">
-
-    {% for post in site.posts %}
-
-        {% if post.featured == true %}
-
-            {% include featuredbox.html %}
-
-        {% endif %}
-
-    {% endfor %}
-
-    </div>
+  </div>
 </section>
 
+<section class="wrap band" aria-labelledby="featured">
+  <h2 id="featured">Featured</h2>
+  <div class="features">
+  {% for post in site.posts %}{% if post.featured == true %}{% include featuredbox.html %}{% endif %}{% endfor %}
+  </div>
+</section>
 {% endif %}
 
-<!-- Posts Index
-================================================== -->
-<section class="recent-posts">
-
-    <div class="section-title">
-
-        <h2><span><i class="fas fa-feather-alt" title="Blog"></i> Blog</span></h2>
-
-    </div>
-
-    <div class="row listrecent">
-
-        {% for post in paginator.posts %}
-
-        {% include postbox.html %}
-
-        {% endfor %}
-
-    </div>
-
+<section class="wrap band" id="blog" aria-labelledby="blog-title">
+  <h2 id="blog-title">Blog</h2>
+  {% for post in paginator.posts %}{% include postbox.html %}{% endfor %}
+  {% include pagination.html %}
 </section>
 
-<!-- Pagination
-================================================== -->
-<div class="bottompagination">
-<div class="pointerup"><i class="fas fa-caret-up"></i></div>
-<span class="navigation" role="navigation">
-    {% include pagination.html %}
-</span>
-</div>
-
+<section class="wrap band" aria-labelledby="topics-title">
+  <h2 id="topics-title">Topics</h2>
+  {% include topics.html %}
+</section>
